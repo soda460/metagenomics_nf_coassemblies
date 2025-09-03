@@ -8,8 +8,8 @@ export NXF_OFFLINE=true
 conda activate nextflow
 
 sbatch -D $PWD \
-  --account=${SLURM_ACCT} \
-  --partition=${PARTITION} \
+  --account=grdi_genarcc \
+  --partition=standard \
   --clusters=gpsc8 \
   --job-name=coassemblies_nf \
   --output=results/logs/stdout.out \
