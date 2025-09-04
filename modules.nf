@@ -29,19 +29,10 @@ process COASSEMBLY {
 
   script: 
   """
-  cat $readsR1 > coassembly_R1.fastq.gz
-  cat $readsR2 > coassembly_R2.fastq.gz
-  megahit -1 coassembly_R1.fastq.gz \
-          -2 coassembly_R2.fastq.gz \
-          -o ${type} \
-          --out-prefix Coassembly \
-          -t $task.cpus \
-          --min-contig-len 1000 \
-          --min-count 2 \
-          --k-list 21,41,61,81,99 &&
-  
-  # Remove intermediate files (intermediate contigs)
-  rm -rf ${type}/intermediate_contigs
+  mkdir ${type}
+  cat $readsR1 > ${type}/coassembly_R1.fastq.gz
+  cat $readsR2 > ${type}/coassembly_R2.fastq.gz
+  megahit -v > ${type}/version.txt
   """
 
 }

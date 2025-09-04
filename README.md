@@ -17,3 +17,8 @@ qsub biocluster_qsub.sh
 ```shell
 bash gpsc_run.sh
 ```
+
+
+## Run it on aws
+
+> The pipeline can be launched either on a local computer, or an EC2 instance. EC2 is suggested for heavy or long-running workloads. Additionally, an S3 bucket must be used as the pipeline work directory.
